@@ -1,0 +1,16 @@
+== ETL 1: Operacional -> Stage ==
+== ETL 2: Stage -> DW ==
+Warning: Null value is eliminated by an aggregate or other SET operation.
+Tabla             Filas      
+----------------- -----------
+stg.Transaccion          5001
+stg.TipoCambio            730
+stg.Sucursal               10
+DimCliente                200
+DimCuenta                 300
+DimSucursal                11
+DimFecha                  396
+FactTransacciones        4998
+FactSaldosCuenta         3900
+
+(9 rows affected)

@@ -1,0 +1,30 @@
+== Servidor y fecha de la prueba ==
+Servidor                                                                                                                         Fecha              
+-------------------------------------------------------------------------------------------------------------------------------- -------------------
+DESKTOP-RE3GJ8C\SQLEXPRESS                                                                                                       2026-12-11 19:38:29
+== ANTES ==
+Tabla             Filas      
+----------------- -----------
+FactTransacciones        4998
+FactSaldosCuenta         3900
+IdCuenta             PeriodoKey  SaldoInicial         TotalCreditos        TotalDebitos         SaldoFinal           CantidadMovimientos
+-------------------- ----------- -------------------- -------------------- -------------------- -------------------- -------------------
+              100001    20260131         -145550.6300           50000.0000                .0000          -95550.6300                   1
+== Insercion en la fuente ==
+La transaccion REF-PRUEBA-INC-01 ya existia: no se inserta de nuevo
+IdRegistroOrigen     IdTransaccion        IdCuentaOrigen       FechaTransaccion               Monto                Estado
+-------------------- -------------------- -------------------- ------------------------------ -------------------- ------
+                5001                 5001               100001 2026-01-20 10:00:00                        50000.00 A     
+== ETL ==
+Warning: Null value is eliminated by an aggregate or other SET operation.
+== DESPUES ==
+Tabla             Filas      
+----------------- -----------
+FactTransacciones        4998
+FactSaldosCuenta         3900
+IdRegistroOrigen     FechaKey    Estado     Monto                TipoCambioCRC        MontoCRC            
+-------------------- ----------- ---------- -------------------- -------------------- --------------------
+                5001    20260120 A                    50000.0000               1.0000           50000.0000
+IdCuenta             PeriodoKey  SaldoInicial         TotalCreditos        TotalDebitos         SaldoFinal           CantidadMovimientos DiferenciaSaldoFinal 
+-------------------- ----------- -------------------- -------------------- -------------------- -------------------- ------------------- ---------------------
+              100001    20260131         -145550.6300           50000.0000                .0000          -95550.6300                   1                 .0000
