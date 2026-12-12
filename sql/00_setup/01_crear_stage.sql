@@ -1,5 +1,5 @@
-/* BFN_Stage: copia de las fuentes. Columnas tomadas de BFN_Operacional.
-   Integrante 1: tras restaurar, verificar tipos con sp_help en cada tabla origen. */
+/* BFN_Stage: copia de las fuentes, sin transformar. Columnas y tipos de BFN_Operacional
+   (la tabla origen de saldos se llama SaldoInicialCuenta). */
 IF DB_ID('BFN_Stage') IS NULL CREATE DATABASE BFN_Stage;
 GO
 USE BFN_Stage;
@@ -14,7 +14,7 @@ CREATE TABLE stg.Cliente (
     Correo           VARCHAR(150) NULL,
     Telefono         VARCHAR(50)  NULL,
     FechaNacimiento  DATE         NULL,
-    FechaRegistro    DATETIME     NULL,
+    FechaRegistro    DATETIME2    NULL,
     Estado           VARCHAR(10)  NULL,
     FechaCarga       DATETIME     NOT NULL DEFAULT GETDATE()
 );
@@ -35,7 +35,7 @@ CREATE TABLE stg.TipoTransaccion (
     FechaCarga        DATETIME     NOT NULL DEFAULT GETDATE()
 );
 CREATE TABLE stg.Cuenta (
-    IdCuenta       INT          NOT NULL PRIMARY KEY,
+    IdCuenta       BIGINT       NOT NULL PRIMARY KEY,
     NumeroCuenta   VARCHAR(50)  NULL,
     IdCliente      INT          NULL,
     CodigoSucursal VARCHAR(20)  NULL,
@@ -46,23 +46,23 @@ CREATE TABLE stg.Cuenta (
     FechaCarga     DATETIME     NOT NULL DEFAULT GETDATE()
 );
 CREATE TABLE stg.SaldoInicial (
-    IdSaldoInicial    INT            NOT NULL PRIMARY KEY,
-    IdCuenta          INT            NULL,
+    IdSaldoInicial    BIGINT         NOT NULL PRIMARY KEY,
+    IdCuenta          BIGINT         NULL,
     FechaSaldoInicial DATE           NULL,
     SaldoInicial      DECIMAL(18,4)  NULL,
     IdMoneda          INT            NULL,
     FechaCarga        DATETIME       NOT NULL DEFAULT GETDATE()
 );
 CREATE TABLE stg.Transaccion (
-    IdTransaccion     INT            NOT NULL PRIMARY KEY,
-    IdRegistroOrigen  VARCHAR(50)    NULL,
-    IdCuentaOrigen    INT            NULL,
-    IdCuentaDestino   INT            NULL,
+    IdRegistroOrigen  BIGINT         NOT NULL PRIMARY KEY,   -- PK en la fuente
+    IdTransaccion     BIGINT         NULL,                   -- en la fuente puede repetirse
+    IdCuentaOrigen    BIGINT         NULL,
+    IdCuentaDestino   BIGINT         NULL,
     CodigoSucursal    VARCHAR(20)    NULL,
     IdTipoTransaccion INT            NULL,
     IdMoneda          INT            NULL,
-    FechaTransaccion  DATETIME       NULL,
-    FechaRegistro     DATETIME       NULL,
+    FechaTransaccion  VARCHAR(30)    NULL,   -- en la fuente es texto (formatos mixtos)
+    FechaRegistro     DATETIME2      NULL,
     Monto             DECIMAL(18,4)  NULL,
     Descripcion       VARCHAR(250)   NULL,
     NumeroReferencia  VARCHAR(50)    NULL,

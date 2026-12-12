@@ -52,7 +52,7 @@ CREATE TABLE dbo.DimCliente (
 );
 CREATE TABLE dbo.DimCuenta (
     CuentaKey     INT IDENTITY PRIMARY KEY,
-    IdCuenta      INT          NOT NULL UNIQUE,
+    IdCuenta      BIGINT       NOT NULL UNIQUE,
     NumeroCuenta  VARCHAR(50)  NULL,
     TipoCuenta    VARCHAR(50)  NULL,
     FechaApertura DATE         NULL,
@@ -65,7 +65,8 @@ GO
 /* Hecho 1: una fila por transacción (todas, cualquier estado). */
 CREATE TABLE dbo.FactTransacciones (
     TransaccionKey     BIGINT IDENTITY PRIMARY KEY,
-    IdTransaccion      INT           NOT NULL UNIQUE,   -- llave para incremental
+    IdRegistroOrigen   BIGINT        NOT NULL UNIQUE,   -- llave para incremental (PK en la fuente)
+    IdTransaccion      BIGINT        NULL,
     NumeroReferencia   VARCHAR(50)   NULL,
     FechaKey           INT           NOT NULL REFERENCES dbo.DimFecha(FechaKey),
     TipoTransaccionKey INT           NOT NULL REFERENCES dbo.DimTipoTransaccion(TipoTransaccionKey),
