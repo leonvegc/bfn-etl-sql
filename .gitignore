@@ -1,0 +1,18 @@
+# SQL Server / SSMS
+*.ldf
+*.mdf
+*.ndf
+*.ssmssqlproj
+*.ssmssln
+*.suo
+*.user
+.vs/
+# Backups generados localmente (el .bak de la fuente se versiona aparte)
+*.bak
+!datos/BFN_Operacional.bak
+# Office temporales
+~$*
+# SO
+.DS_Store
+Thumbs.db
+desktop.ini
