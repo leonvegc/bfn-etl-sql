@@ -1,6 +1,6 @@
 /* ETL 1 - BFN_Operacional -> BFN_Stage (incremental)
    Catálogos: MERGE (inserta nuevos, actualiza cambios).
-   Transacciones y saldos iniciales: solo inserta los Id que aún no están en Stage. */
+   Transacciones (por IdRegistroOrigen) y saldos iniciales: solo inserta los que aún no están en Stage. */
 USE BFN_Stage;
 GO
 CREATE OR ALTER PROCEDURE stg.usp_CargarStageOperacional
@@ -40,7 +40,7 @@ BEGIN
 
     INSERT INTO stg.SaldoInicial (IdSaldoInicial, IdCuenta, FechaSaldoInicial, SaldoInicial, IdMoneda)
     SELECT o.IdSaldoInicial, o.IdCuenta, o.FechaSaldoInicial, o.SaldoInicial, o.IdMoneda
-    FROM BFN_Operacional.dbo.SaldoInicial o
+    FROM BFN_Operacional.dbo.SaldoInicialCuenta o
     WHERE NOT EXISTS (SELECT 1 FROM stg.SaldoInicial s WHERE s.IdSaldoInicial = o.IdSaldoInicial);
 
     INSERT INTO stg.Transaccion (IdTransaccion, IdRegistroOrigen, IdCuentaOrigen, IdCuentaDestino, CodigoSucursal,
@@ -50,6 +50,6 @@ BEGIN
            o.IdTipoTransaccion, o.IdMoneda, o.FechaTransaccion, o.FechaRegistro, o.Monto,
            o.Descripcion, o.NumeroReferencia, o.Estado
     FROM BFN_Operacional.dbo.Transaccion o
-    WHERE NOT EXISTS (SELECT 1 FROM stg.Transaccion s WHERE s.IdTransaccion = o.IdTransaccion);
+    WHERE NOT EXISTS (SELECT 1 FROM stg.Transaccion s WHERE s.IdRegistroOrigen = o.IdRegistroOrigen);
 END
 GO
